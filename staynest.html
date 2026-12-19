@@ -1,217 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StayNest - Find your stay</title>
-<style>
-:root{--bg:#fbfaf7;--card:#fff;--text:#1f2a2e;--muted:#6b777c;--brand:#0f8b8d;--brand2:#ec7b3a;--line:#e6e2da}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-button{font:inherit;cursor:pointer;border:0}
-input,select{font:inherit}
-.container{max-width:1180px;margin:0 auto;padding:0 20px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-weight:800;font-size:1.45rem;color:var(--brand)}
-.logo span{color:var(--brand2)}
-.nav-r{display:flex;gap:10px}
-.pill{background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:30px;font-weight:600}
-.pill:hover{box-shadow:0 2px 8px #0002}
-.hero{background:linear-gradient(135deg,#0f8b8d,#1b5e7a);color:#fff;padding:48px 0 70px}
-.hero h1{font-size:2.3rem;margin-bottom:6px}
-.hero p{opacity:.9;margin-bottom:24px}
-.searchbar{background:#fff;border-radius:16px;padding:12px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:10px;color:var(--text);box-shadow:0 10px 30px #0004}
-.searchbar label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;padding:0 6px}
-.searchbar input,.searchbar select{width:100%;border:0;outline:0;padding:4px 6px;background:none}
-.sbtn{background:var(--brand2);color:#fff;padding:0 26px;border-radius:12px;font-weight:700}
-.cats{display:flex;gap:10px;overflow:auto;padding:22px 0 6px}
-.cat{background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:30px;white-space:nowrap;color:var(--muted)}
-.cat.on{background:var(--text);color:#fff;border-color:var(--text)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
-.card{cursor:pointer}
-.photo{height:230px;border-radius:16px;position:relative;display:grid;place-items:center;font-size:4rem;transition:transform .2s}
-.card:hover .photo{transform:scale(1.02)}
-.heart{position:absolute;top:10px;right:10px;background:#fff9;border-radius:50%;width:34px;height:34px;font-size:1.1rem}
-.heart.on{color:#e03355}
-.row{display:flex;justify-content:space-between;margin-top:10px;font-weight:600}
-.sub{color:var(--muted);font-size:.92rem}
-.price b{font-size:1.05rem}
-.overlay{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:100;padding:16px}
-.overlay.open{display:grid}
-.modal{background:#fff;border-radius:20px;max-width:860px;width:100%;max-height:92vh;overflow:auto}
-.modal .photo{border-radius:20px 20px 0 0;height:260px;font-size:6rem}
-.mbody{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;padding:24px}
-.am{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.am span{background:#f1eee8;padding:5px 12px;border-radius:20px;font-size:.85rem}
-.book{border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start;box-shadow:0 4px 16px #0001}
-.book label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase}
-.book input,.book select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin:3px 0 10px}
-.sum{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:.92rem}
-.sum div{display:flex;justify-content:space-between;margin:3px 0}
-.sum .t{font-weight:800;font-size:1.05rem}
-.reserve{width:100%;background:linear-gradient(90deg,var(--brand),#1b6f8c);color:#fff;padding:12px;border-radius:12px;font-weight:700;margin-top:10px}
-.x{position:absolute;right:14px;top:14px;background:#fff;border-radius:50%;width:36px;height:36px;z-index:2}
-.mwrap{position:relative}
-.trips{padding:24px}
-.trip{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.trip .mini{width:70px;height:70px;border-radius:12px;display:grid;place-items:center;font-size:2rem}
-.trip .grow{flex:1}
-.cancel{background:none;color:#c0392b;font-weight:600}
-.empty{text-align:center;color:var(--muted);padding:50px 0}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--text);color:#fff;padding:12px 22px;border-radius:12px;transition:transform .3s;z-index:200}
-.toast.show{transform:translate(-50%,0)}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 0}
-@media(max-width:760px){.searchbar{grid-template-columns:1fr 1fr}.sbtn{padding:12px;grid-column:span 2}.mbody{grid-template-columns:1fr}.hero h1{font-size:1.7rem}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayNest - Find your stay</title>
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --card: #fff;
+      --text: #1f2a2e;
+      --muted: #6b777c;
+      --brand: #0f8b8d;
+      --brand2: #ec7b3a;
+      --line: #e6e2da
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0
+    }
+
+    input,
+    select {
+      font: inherit
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--brand)
+    }
+
+    .logo span {
+      color: var(--brand2)
+    }
+
+    .nav-r {
+      display: flex;
+      gap: 10px
+    }
+
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: 600
+    }
+
+    .pill:hover {
+      box-shadow: 0 2px 8px #0002
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f8b8d, #1b5e7a);
+      color: #fff;
+      padding: 48px 0 70px
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 6px
+    }
+
+    .hero p {
+      opacity: .9;
+      margin-bottom: 24px
+    }
+
+    .searchbar {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr .8fr auto;
+      gap: 10px;
+      color: var(--text);
+      box-shadow: 0 10px 30px #0004
+    }
+
+    .searchbar label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 0 6px
+    }
+
+    .searchbar input,
+    .searchbar select {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      padding: 4px 6px;
+      background: none
+    }
+
+    .sbtn {
+      background: var(--brand2);
+      color: #fff;
+      padding: 0 26px;
+      border-radius: 12px;
+      font-weight: 700
+    }
+
+    .cats {
+      display: flex;
+      gap: 10px;
+      overflow: auto;
+      padding: 22px 0 6px
+    }
+
+    .cat {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 10px 16px;
+      border-radius: 30px;
+      white-space: nowrap;
+      color: var(--muted)
+    }
+
+    .cat.on {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text)
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 14px;
+      color: var(--muted)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px
+    }
+
+    .card {
+      cursor: pointer
+    }
+
+    .photo {
+      height: 230px;
+      border-radius: 16px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      font-size: 4rem;
+      transition: transform .2s
+    }
+
+    .card:hover .photo {
+      transform: scale(1.02)
+    }
+
+    .heart {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #fff9;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem
+    }
+
+    .heart.on {
+      color: #e03355
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-weight: 600
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: .92rem
+    }
+
+    .price b {
+      font-size: 1.05rem
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #0009;
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px
+    }
+
+    .overlay.open {
+      display: grid
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto
+    }
+
+    .modal .photo {
+      border-radius: 20px 20px 0 0;
+      height: 260px;
+      font-size: 6rem
+    }
+
+    .mbody {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      padding: 24px
+    }
+
+    .am {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .am span {
+      background: #f1eee8;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: .85rem
+    }
+
+    .book {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      align-self: start;
+      box-shadow: 0 4px 16px #0001
+    }
+
+    .book label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .book input,
+    .book select {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin: 3px 0 10px
+    }
+
+    .sum {
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+      padding-top: 10px;
+      font-size: .92rem
+    }
+
+    .sum div {
+      display: flex;
+      justify-content: space-between;
+      margin: 3px 0
+    }
+
+    .sum .t {
+      font-weight: 800;
+      font-size: 1.05rem
+    }
+
+    .reserve {
+      width: 100%;
+      background: linear-gradient(90deg, var(--brand), #1b6f8c);
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 10px
+    }
+
+    .x {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      background: #fff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      z-index: 2
+    }
+
+    .mwrap {
+      position: relative
+    }
+
+    .trips {
+      padding: 24px
+    }
+
+    .trip {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px
+    }
+
+    .trip .mini {
+      width: 70px;
+      height: 70px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem
+    }
+
+    .trip .grow {
+      flex: 1
+    }
+
+    .cancel {
+      background: none;
+      color: #c0392b;
+      font-weight: 600
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 50px 0
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 90px);
+      background: var(--text);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: transform .3s;
+      z-index: 200
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0)
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+      padding: 40px 0
+    }
+
+    @media(max-width:760px) {
+      .searchbar {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .sbtn {
+        padding: 12px;
+        grid-column: span 2
+      }
+
+      .mbody {
+        grid-template-columns: 1fr
+      }
+
+      .hero h1 {
+        font-size: 1.7rem
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><div class="container"><nav>
-  <div class="logo">Stay<span>Nest</span></div>
-  <div class="nav-r">
-    <button class="pill" id="wishBtn">♥ Saved (<span id="wc">0</span>)</button>
-    <button class="pill" id="tripBtn">My trips (<span id="tc">0</span>)</button>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Stay<span>Nest</span></div>
+        <div class="nav-r">
+          <button class="pill" id="wishBtn">♥ Saved (<span id="wc">0</span>)</button>
+          <button class="pill" id="tripBtn">My trips (<span id="tc">0</span>)</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Find a place that feels like home</h1>
+      <p>Cozy cabins, city flats and beach houses. Book in a few clicks.</p>
+      <div class="searchbar">
+        <div><label>Where</label><input id="q" placeholder="Search city or name"></div>
+        <div><label>Check-in</label><input type="date" id="ci"></div>
+        <div><label>Check-out</label><input type="date" id="co"></div>
+        <div><label>Guests</label><select id="gs">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>6</option>
+          </select></div>
+        <button class="sbtn" id="go">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="cats" id="cats"></div>
+    <div class="toolbar"><span id="count"></span>
+      <select id="sort" class="pill">
+        <option value="rec">Recommended</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="rate">Top rated</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer>StayNest is a student portfolio project. All listings, names and prices are fictional.</footer>
+
+  <div class="overlay" id="ov">
+    <div class="modal mwrap" id="modal"></div>
   </div>
-</nav></div></header>
+  <div class="toast" id="toast"></div>
 
-<section class="hero"><div class="container">
-  <h1>Find a place that feels like home</h1>
-  <p>Cozy cabins, city flats and beach houses. Book in a few clicks.</p>
-  <div class="searchbar">
-    <div><label>Where</label><input id="q" placeholder="Search city or name"></div>
-    <div><label>Check-in</label><input type="date" id="ci"></div>
-    <div><label>Check-out</label><input type="date" id="co"></div>
-    <div><label>Guests</label><select id="gs"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></div>
-    <button class="sbtn" id="go">Search</button>
-  </div>
-</div></section>
+  <script>
+    const CATS = ["All", "Beach", "Cabins", "City", "Countryside", "Luxury"];
+    const L = [
+      { id: 1, t: "Sunset Bay Villa", city: "Goa, India", cat: "Beach", p: 120, r: 4.9, g: 6, e: "🏖️", c: ["#f6d365", "#fda085"], am: ["WiFi", "Pool", "Kitchen", "Beach access", "AC"], d: "A breezy villa steps from the sand, with a private pool and open-air lounge." },
+      { id: 2, t: "Pine Ridge Cabin", city: "Manali, India", cat: "Cabins", p: 85, r: 4.8, g: 4, e: "🌲", c: ["#134e5e", "#71b280"], am: ["Fireplace", "WiFi", "Mountain view", "Kitchen"], d: "A wooden cabin in the pines. Wake up to snow-capped peaks and hot chai." },
+      { id: 3, t: "Skyline Studio", city: "Hyderabad, India", cat: "City", p: 55, r: 4.6, g: 2, e: "🏙️", c: ["#614385", "#516395"], am: ["WiFi", "AC", "Gym", "Workspace"], d: "A bright studio on the 18th floor, close to the metro and tech parks." },
+      { id: 4, t: "Paddy Field Homestay", city: "Vizag, India", cat: "Countryside", p: 40, r: 4.7, g: 4, e: "🌾", c: ["#56ab2f", "#a8e063"], am: ["Home-cooked meals", "WiFi", "Garden", "Parking"], d: "A quiet family-run homestay surrounded by green fields and coconut trees." },
+      { id: 5, t: "The Marble Palace Suite", city: "Jaipur, India", cat: "Luxury", p: 260, r: 5.0, g: 4, e: "🏰", c: ["#232526", "#c9a14a"], am: ["Butler", "Pool", "Spa", "Breakfast", "AC"], d: "A royal-style suite with courtyards, carved arches and a rooftop dining deck." },
+      { id: 6, t: "Lakeside Treehouse", city: "Munnar, India", cat: "Cabins", p: 110, r: 4.9, g: 2, e: "🌳", c: ["#0f2027", "#2c5364"], am: ["Lake view", "Hot tub", "WiFi", "Hammock"], d: "A treehouse above a misty lake. Perfect for a romantic weekend." },
+      { id: 7, t: "Heritage Courtyard Flat", city: "Chennai, India", cat: "City", p: 62, r: 4.5, g: 3, e: "🏛️", c: ["#ee9ca7", "#ffdde1"], am: ["WiFi", "AC", "Kitchen", "Balcony"], d: "A restored colonial flat with high ceilings and a leafy shared courtyard." },
+      { id: 8, t: "Coral Cove Bungalow", city: "Pondicherry, India", cat: "Beach", p: 95, r: 4.7, g: 5, e: "🐚", c: ["#00c6ff", "#0072ff"], am: ["Sea view", "WiFi", "Kitchen", "Bikes"], d: "A white-washed bungalow five minutes from the promenade and cafes." },
+      { id: 9, t: "Tea Estate Cottage", city: "Ooty, India", cat: "Countryside", p: 78, r: 4.8, g: 4, e: "🍃", c: ["#3a7bd5", "#00d2ff"], am: ["Fireplace", "Estate tour", "Breakfast", "Parking"], d: "A stone cottage inside a working tea estate with rolling hill views." },
+      { id: 10, t: "Infinity Penthouse", city: "Mumbai, India", cat: "Luxury", p: 310, r: 4.9, g: 6, e: "🌃", c: ["#0f0c29", "#8e44ad"], am: ["Infinity pool", "Sea view", "Chef", "Gym", "AC"], d: "A top-floor penthouse with a wraparound terrace and ocean skyline." }
+    ];
+    const TAGS = { Beach: "beach,resort,hotel", Cabins: "cabin,lodge,interior", City: "apartment,hotel,room", Countryside: "cottage,farmhouse,guesthouse", Luxury: "luxury,hotel,suite" };
+    // "lock" keeps the same photo for the same listing on every refresh
+    const img = (l, w = 600, h = 400) => `https://loremflickr.com/${w}/${h}/${TAGS[l.cat]}?lock=${l.id}`;
+    // Layer 1: your own photo images/<id>.jpg  |  Layer 2: random fallback  |  Layer 3: gradient
+    const photoBg = (l, w, h) => {
+      const exts = ["jpg", "jpeg", "png", "webp"], dirs = ["images", "Images"];
+      const own = dirs.flatMap(d => exts.map(e => `url(${d}/${l.id}.${e}) center/cover`));
+      return [...own, `url(${img(l, w, h)}) center/cover`, bg(l)].join(",");
+    };
+    let S = { cat: "All", q: "", g: 2, sort: "rec" };
+    let wish = ld("sn_w"), trips = ld("sn_t");
+    function ld(k) { try { return JSON.parse(localStorage.getItem(k)) || [] } catch (e) { return [] } }
+    function sv() { try { localStorage.setItem("sn_w", JSON.stringify(wish)); localStorage.setItem("sn_t", JSON.stringify(trips)) } catch (e) { } }
+    const $ = s => document.querySelector(s);
+    const bg = l => `linear-gradient(135deg,${l.c[0]},${l.c[1]})`;
+    const today = new Date(); const iso = d => d.toISOString().slice(0, 10);
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x };
+    $("#ci").min = iso(today); $("#ci").value = iso(addDays(today, 7)); $("#co").value = iso(addDays(today, 10));
 
-<main class="container">
-  <div class="cats" id="cats"></div>
-  <div class="toolbar"><span id="count"></span>
-    <select id="sort" class="pill"><option value="rec">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Top rated</option></select>
-  </div>
-  <div class="grid" id="grid"></div>
-</main>
-<footer>StayNest is a student portfolio project. All listings, names and prices are fictional.</footer>
-
-<div class="overlay" id="ov"><div class="modal mwrap" id="modal"></div></div>
-<div class="toast" id="toast"></div>
-
-<script>
-const CATS=["All","Beach","Cabins","City","Countryside","Luxury"];
-const L=[
-{id:1,t:"Sunset Bay Villa",city:"Goa, India",cat:"Beach",p:120,r:4.9,g:6,e:"🏖️",c:["#f6d365","#fda085"],am:["WiFi","Pool","Kitchen","Beach access","AC"],d:"A breezy villa steps from the sand, with a private pool and open-air lounge."},
-{id:2,t:"Pine Ridge Cabin",city:"Manali, India",cat:"Cabins",p:85,r:4.8,g:4,e:"🌲",c:["#134e5e","#71b280"],am:["Fireplace","WiFi","Mountain view","Kitchen"],d:"A wooden cabin in the pines. Wake up to snow-capped peaks and hot chai."},
-{id:3,t:"Skyline Studio",city:"Hyderabad, India",cat:"City",p:55,r:4.6,g:2,e:"🏙️",c:["#614385","#516395"],am:["WiFi","AC","Gym","Workspace"],d:"A bright studio on the 18th floor, close to the metro and tech parks."},
-{id:4,t:"Paddy Field Homestay",city:"Vizag, India",cat:"Countryside",p:40,r:4.7,g:4,e:"🌾",c:["#56ab2f","#a8e063"],am:["Home-cooked meals","WiFi","Garden","Parking"],d:"A quiet family-run homestay surrounded by green fields and coconut trees."},
-{id:5,t:"The Marble Palace Suite",city:"Jaipur, India",cat:"Luxury",p:260,r:5.0,g:4,e:"🏰",c:["#232526","#c9a14a"],am:["Butler","Pool","Spa","Breakfast","AC"],d:"A royal-style suite with courtyards, carved arches and a rooftop dining deck."},
-{id:6,t:"Lakeside Treehouse",city:"Munnar, India",cat:"Cabins",p:110,r:4.9,g:2,e:"🌳",c:["#0f2027","#2c5364"],am:["Lake view","Hot tub","WiFi","Hammock"],d:"A treehouse above a misty lake. Perfect for a romantic weekend."},
-{id:7,t:"Heritage Courtyard Flat",city:"Chennai, India",cat:"City",p:62,r:4.5,g:3,e:"🏛️",c:["#ee9ca7","#ffdde1"],am:["WiFi","AC","Kitchen","Balcony"],d:"A restored colonial flat with high ceilings and a leafy shared courtyard."},
-{id:8,t:"Coral Cove Bungalow",city:"Pondicherry, India",cat:"Beach",p:95,r:4.7,g:5,e:"🐚",c:["#00c6ff","#0072ff"],am:["Sea view","WiFi","Kitchen","Bikes"],d:"A white-washed bungalow five minutes from the promenade and cafes."},
-{id:9,t:"Tea Estate Cottage",city:"Ooty, India",cat:"Countryside",p:78,r:4.8,g:4,e:"🍃",c:["#3a7bd5","#00d2ff"],am:["Fireplace","Estate tour","Breakfast","Parking"],d:"A stone cottage inside a working tea estate with rolling hill views."},
-{id:10,t:"Infinity Penthouse",city:"Mumbai, India",cat:"Luxury",p:310,r:4.9,g:6,e:"🌃",c:["#0f0c29","#8e44ad"],am:["Infinity pool","Sea view","Chef","Gym","AC"],d:"A top-floor penthouse with a wraparound terrace and ocean skyline."}
-];
-const TAGS={Beach:"beach,resort,hotel",Cabins:"cabin,lodge,interior",City:"apartment,hotel,room",Countryside:"cottage,farmhouse,guesthouse",Luxury:"luxury,hotel,suite"};
-// "lock" keeps the same photo for the same listing on every refresh
-const img=(l,w=600,h=400)=>`https://loremflickr.com/${w}/${h}/${TAGS[l.cat]}?lock=${l.id}`;
-// Layer 1: your own photo images/<id>.jpg  |  Layer 2: random fallback  |  Layer 3: gradient
-const photoBg=(l,w,h)=>{
-  const exts=["jpg","jpeg","png","webp"],dirs=["images","Images"];
-  const own=dirs.flatMap(d=>exts.map(e=>`url(${d}/${l.id}.${e}) center/cover`));
-  return [...own,`url(${img(l,w,h)}) center/cover`,bg(l)].join(",");
-};
-let S={cat:"All",q:"",g:2,sort:"rec"};
-let wish=ld("sn_w"),trips=ld("sn_t");
-function ld(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}}
-function sv(){try{localStorage.setItem("sn_w",JSON.stringify(wish));localStorage.setItem("sn_t",JSON.stringify(trips))}catch(e){}}
-const $=s=>document.querySelector(s);
-const bg=l=>`linear-gradient(135deg,${l.c[0]},${l.c[1]})`;
-const today=new Date();const iso=d=>d.toISOString().slice(0,10);
-const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-$("#ci").min=iso(today);$("#ci").value=iso(addDays(today,7));$("#co").value=iso(addDays(today,10));
-
-function renderCats(){$("#cats").innerHTML=CATS.map(c=>`<button class="cat ${S.cat===c?"on":""}" onclick="S.cat='${c}';render()">${c}</button>`).join("")}
-function list(){
-  let a=L.filter(l=>(S.cat==="All"||l.cat===S.cat)&&(l.t+l.city).toLowerCase().includes(S.q.toLowerCase())&&l.g>=S.g);
-  if(S.sort==="low")a.sort((x,y)=>x.p-y.p);if(S.sort==="high")a.sort((x,y)=>y.p-x.p);if(S.sort==="rate")a.sort((x,y)=>y.r-x.r);
-  return a;
-}
-function render(){
-  renderCats();const a=list();
-  $("#count").textContent=a.length+" stays";
-  $("#grid").innerHTML=a.length?a.map(l=>`<div class="card" onclick="openL(${l.id})">
-    <div class="photo" style="background:${photoBg(l,600,400)}">
-      <button class="heart ${wish.includes(l.id)?"on":""}" onclick="event.stopPropagation();tw(${l.id})">${wish.includes(l.id)?"♥":"♡"}</button></div>
+    function renderCats() { $("#cats").innerHTML = CATS.map(c => `<button class="cat ${S.cat === c ? "on" : ""}" onclick="S.cat='${c}';render()">${c}</button>`).join("") }
+    function list() {
+      let a = L.filter(l => (S.cat === "All" || l.cat === S.cat) && (l.t + l.city).toLowerCase().includes(S.q.toLowerCase()) && l.g >= S.g);
+      if (S.sort === "low") a.sort((x, y) => x.p - y.p); if (S.sort === "high") a.sort((x, y) => y.p - x.p); if (S.sort === "rate") a.sort((x, y) => y.r - x.r);
+      return a;
+    }
+    function render() {
+      renderCats(); const a = list();
+      $("#count").textContent = a.length + " stays";
+      $("#grid").innerHTML = a.length ? a.map(l => `<div class="card" onclick="openL(${l.id})">
+    <div class="photo" style="background:${photoBg(l, 600, 400)}">
+      <button class="heart ${wish.includes(l.id) ? "on" : ""}" onclick="event.stopPropagation();tw(${l.id})">${wish.includes(l.id) ? "♥" : "♡"}</button></div>
     <div class="row"><span>${l.t}</span><span>★ ${l.r}</span></div>
     <div class="sub">${l.city} · up to ${l.g} guests</div>
-    <div class="price"><b>$${l.p}</b> <span class="sub">/ night</span></div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">No stays match your search.</div>`;
-  $("#wc").textContent=wish.length;$("#tc").textContent=trips.length;
-}
-function tw(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];sv();render();if($("#ov").classList.contains("open")&&cur)openL(cur)}
+    <div class="price"><b>$${l.p}</b> <span class="sub">/ night</span></div></div>`).join("") : `<div class="empty" style="grid-column:1/-1">No stays match your search.</div>`;
+      $("#wc").textContent = wish.length; $("#tc").textContent = trips.length;
+    }
+    function tw(id) { wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id]; sv(); render(); if ($("#ov").classList.contains("open") && cur) openL(cur) }
 
-let cur=null;
-function nights(a,b){return Math.max(0,Math.round((new Date(b)-new Date(a))/864e5))}
-function openL(id){
-  cur=id;const l=L.find(x=>x.id===id);
-  const ci=$("#bci")?.value||$("#ci").value,co=$("#bco")?.value||$("#co").value,gu=$("#bg")?.value||S.g;
-  $("#modal").innerHTML=`<button class="x" onclick="closeM()">✕</button>
-  <div class="photo" style="background:${photoBg(l,1000,500)}"></div>
+    let cur = null;
+    function nights(a, b) { return Math.max(0, Math.round((new Date(b) - new Date(a)) / 864e5)) }
+    function openL(id) {
+      cur = id; const l = L.find(x => x.id === id);
+      const ci = $("#bci")?.value || $("#ci").value, co = $("#bco")?.value || $("#co").value, gu = $("#bg")?.value || S.g;
+      $("#modal").innerHTML = `<button class="x" onclick="closeM()">✕</button>
+  <div class="photo" style="background:${photoBg(l, 1000, 500)}"></div>
   <div class="mbody"><div>
     <h1>${l.t}</h1><p class="sub">${l.city} · ★ ${l.r} · up to ${l.g} guests</p>
     <p style="margin-top:14px">${l.d}</p>
     <h3 style="margin-top:18px">What this place offers</h3>
-    <div class="am">${l.am.map(a=>`<span>${a}</span>`).join("")}</div>
-    <button class="pill" onclick="tw(${l.id})">${wish.includes(l.id)?"♥ Saved":"♡ Save"}</button>
+    <div class="am">${l.am.map(a => `<span>${a}</span>`).join("")}</div>
+    <button class="pill" onclick="tw(${l.id})">${wish.includes(l.id) ? "♥ Saved" : "♡ Save"}</button>
   </div>
   <div class="book">
     <div class="price"><b style="font-size:1.4rem">$${l.p}</b> <span class="sub">/ night</span></div><br>
     <label>Check-in</label><input type="date" id="bci" value="${ci}" min="${iso(today)}" onchange="upd(${l.id})">
     <label>Check-out</label><input type="date" id="bco" value="${co}" onchange="upd(${l.id})">
-    <label>Guests</label><select id="bg">${Array.from({length:l.g},(_,i)=>`<option ${i+1==gu?"selected":""}>${i+1}</option>`).join("")}</select>
+    <label>Guests</label><select id="bg">${Array.from({ length: l.g }, (_, i) => `<option ${i + 1 == gu ? "selected" : ""}>${i + 1}</option>`).join("")}</select>
     <div class="sum" id="sum"></div>
     <button class="reserve" onclick="reserve(${l.id})">Reserve</button>
   </div></div>`;
-  $("#ov").classList.add("open");upd(id);
-}
-function upd(id){
-  const l=L.find(x=>x.id===id),n=nights($("#bci").value,$("#bco").value),sub=n*l.p,fee=Math.round(sub*.12),clean=n?25:0;
-  $("#sum").innerHTML=n>0?`<div><span>$${l.p} × ${n} night${n>1?"s":""}</span><span>$${sub}</span></div>
+      $("#ov").classList.add("open"); upd(id);
+    }
+    function upd(id) {
+      const l = L.find(x => x.id === id), n = nights($("#bci").value, $("#bco").value), sub = n * l.p, fee = Math.round(sub * .12), clean = n ? 25 : 0;
+      $("#sum").innerHTML = n > 0 ? `<div><span>$${l.p} × ${n} night${n > 1 ? "s" : ""}</span><span>$${sub}</span></div>
   <div><span>Cleaning fee</span><span>$${clean}</span></div><div><span>Service fee</span><span>$${fee}</span></div>
-  <div class="t"><span>Total</span><span>$${sub+fee+clean}</span></div>`:`<div class="sub">Choose valid dates to see the price.</div>`;
-}
-function reserve(id){
-  const l=L.find(x=>x.id===id),ci=$("#bci").value,co=$("#bco").value,n=nights(ci,co);
-  if(n<1)return toast("Check-out must be after check-in");
-  const clash=trips.some(t=>t.id===id&&ci<t.co&&co>t.ci);
-  if(clash)return toast("You already booked these dates here");
-  const total=n*l.p+Math.round(n*l.p*.12)+25;
-  trips.push({tid:Date.now(),id,ci,co,n,total,guests:$("#bg").value});sv();closeM();render();toast("Booking confirmed (demo)!");
-}
-function showTrips(){
-  $("#modal").innerHTML=`<button class="x" onclick="closeM()">✕</button><div class="trips"><h2 style="margin-bottom:14px">My trips</h2>`+
-  (trips.length?trips.map(t=>{const l=L.find(x=>x.id===t.id);return `<div class="trip"><div class="mini" style="background:${bg(l)}">${l.e}</div>
+  <div class="t"><span>Total</span><span>$${sub + fee + clean}</span></div>` : `<div class="sub">Choose valid dates to see the price.</div>`;
+    }
+    function reserve(id) {
+      const l = L.find(x => x.id === id), ci = $("#bci").value, co = $("#bco").value, n = nights(ci, co);
+      if (n < 1) return toast("Check-out must be after check-in");
+      const clash = trips.some(t => t.id === id && ci < t.co && co > t.ci);
+      if (clash) return toast("You already booked these dates here");
+      const total = n * l.p + Math.round(n * l.p * .12) + 25;
+      trips.push({ tid: Date.now(), id, ci, co, n, total, guests: $("#bg").value }); sv(); closeM(); render(); toast("Booking confirmed (demo)!");
+    }
+    function showTrips() {
+      $("#modal").innerHTML = `<button class="x" onclick="closeM()">✕</button><div class="trips"><h2 style="margin-bottom:14px">My trips</h2>` +
+        (trips.length ? trips.map(t => {
+          const l = L.find(x => x.id === t.id); return `<div class="trip"><div class="mini" style="background:${bg(l)}">${l.e}</div>
   <div class="grow"><b>${l.t}</b><div class="sub">${t.ci} → ${t.co} · ${t.n} nights · ${t.guests} guests</div></div>
-  <b>$${t.total}</b><button class="cancel" onclick="cancelT(${t.tid})">Cancel</button></div>`}).join(""):`<div class="empty">No trips yet. Find a stay!</div>`)+`</div>`;
-  $("#ov").classList.add("open");
-}
-function showWish(){
-  const a=L.filter(l=>wish.includes(l.id));
-  $("#modal").innerHTML=`<button class="x" onclick="closeM()">✕</button><div class="trips"><h2 style="margin-bottom:14px">Saved stays</h2>`+
-  (a.length?a.map(l=>`<div class="trip" style="cursor:pointer" onclick="openL(${l.id})"><div class="mini" style="background:${bg(l)}">${l.e}</div>
-  <div class="grow"><b>${l.t}</b><div class="sub">${l.city}</div></div><b>$${l.p}/night</b></div>`).join(""):`<div class="empty">Nothing saved yet.</div>`)+`</div>`;
-  $("#ov").classList.add("open");
-}
-function cancelT(tid){trips=trips.filter(t=>t.tid!==tid);sv();render();showTrips();toast("Booking cancelled")}
-function closeM(){$("#ov").classList.remove("open");cur=null}
-$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeM()});
-$("#tripBtn").onclick=showTrips;$("#wishBtn").onclick=showWish;
-$("#go").onclick=()=>{S.q=$("#q").value;S.g=+$("#gs").value;render()};
-$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
-$("#sort").onchange=e=>{S.sort=e.target.value;render()};
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2300)}
-render();
-</script>
+  <b>$${t.total}</b><button class="cancel" onclick="cancelT(${t.tid})">Cancel</button></div>`
+        }).join("") : `<div class="empty">No trips yet. Find a stay!</div>`) + `</div>`;
+      $("#ov").classList.add("open");
+    }
+    function showWish() {
+      const a = L.filter(l => wish.includes(l.id));
+      $("#modal").innerHTML = `<button class="x" onclick="closeM()">✕</button><div class="trips"><h2 style="margin-bottom:14px">Saved stays</h2>` +
+        (a.length ? a.map(l => `<div class="trip" style="cursor:pointer" onclick="openL(${l.id})"><div class="mini" style="background:${bg(l)}">${l.e}</div>
+  <div class="grow"><b>${l.t}</b><div class="sub">${l.city}</div></div><b>$${l.p}/night</b></div>`).join("") : `<div class="empty">Nothing saved yet.</div>`) + `</div>`;
+      $("#ov").classList.add("open");
+    }
+    function cancelT(tid) { trips = trips.filter(t => t.tid !== tid); sv(); render(); showTrips(); toast("Booking cancelled") }
+    function closeM() { $("#ov").classList.remove("open"); cur = null }
+    $("#ov").addEventListener("click", e => { if (e.target.id === "ov") closeM() });
+    $("#tripBtn").onclick = showTrips; $("#wishBtn").onclick = showWish;
+    $("#go").onclick = () => { S.q = $("#q").value; S.g = +$("#gs").value; render() };
+    $("#q").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click() });
+    $("#sort").onchange = e => { S.sort = e.target.value; render() };
+    function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2300) }
+    render();
+  </script>
 </body>
+
 </html>
